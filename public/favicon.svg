@@ -8,10 +8,10 @@
     stroke-linejoin="round"
   />
   <style>
-    .bg { fill: #0c0e14; }
-    .fg { stroke: #60a5fa; }
+    .bg { fill: #090e1a; }
+    .fg { stroke: #38bdf8; }
     @media (prefers-color-scheme: light) {
-      .bg { fill: #1d4ed8; }
+      .bg { fill: #0369a1; }
       .fg { stroke: #ffffff; }
     }
   </style>

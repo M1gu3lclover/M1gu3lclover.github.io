@@ -5,4 +5,7 @@ export default defineConfig({
   // de GitHub Pages (ej. https://usuario.github.io/portfolio), añade también `base: "/portfolio"`.
   site: "https://m1gu3lclover.github.io",
   outDir: "dist",
+  devToolbar: {
+    enabled: false,
+  },
 });
