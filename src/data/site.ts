@@ -6,7 +6,7 @@ export const siteConfig = {
     "Desarrollo plataformas web y aplicaciones móviles de principio a fin que impulsan el crecimiento y la operación de negocios reales —con experiencia comprobada en salud digital, comercio B2B, gestión académica y agroindustria de exportación.",
   description:
     "Portafolio de desarrollo Full-Stack Web y Mobile: aplicaciones React Native/Expo, plataformas SSR en Nuxt y sistemas empresariales con Laravel, Supabase y Firebase.",
-  location: "Venezuela · Remoto",
+  location: "Mérida, Venezuela · Remoto",
   availability: "Disponible para proyectos y colaboraciones",
   email: "migueladr739@gmail.com",
   github: "https://github.com/M1gu3lclover",
@@ -16,21 +16,25 @@ export const siteConfig = {
 
 export const coreLanguages = [
   {
+    id: "typescript",
     name: "TypeScript",
     context: "React Native · Expo · Astro · TDD",
     color: "#3178c6",
   },
   {
+    id: "javascript",
     name: "JavaScript",
     context: "Nuxt.js · Vue · PWA · SSR",
     color: "#eab308",
   },
   {
+    id: "php",
     name: "PHP",
     context: "Laravel · Blade · Sistemas web",
     color: "#8892bf",
   },
   {
+    id: "sql",
     name: "SQL",
     context: "PostgreSQL (Supabase RLS) · MySQL",
     color: "#38bdf8",
@@ -39,16 +43,38 @@ export const coreLanguages = [
 
 export const skillGroups = [
   {
-    title: "Frontend & Mobile",
-    items: ["React Native", "Expo", "Nuxt.js", "Vue", "Astro", "TypeScript", "Tailwind CSS"],
+    title: "Lenguajes y Frontend / Mobile",
+    items: [
+      "TypeScript",
+      "JavaScript",
+      "PHP",
+      "SQL",
+      "React Native",
+      "Expo",
+      "Nuxt.js",
+      "Vue.js",
+      "Astro",
+      "Blade",
+      "Tailwind CSS",
+      "Bootstrap",
+    ],
   },
   {
-    title: "Backend & Datos",
-    items: ["Supabase (Postgres, RLS, Storage, Auth)", "Firebase (FCM, Analytics)", "Laravel", "MySQL"],
+    title: "Backend, Datos y Servicios",
+    items: [
+      "Laravel",
+      "Supabase",
+      "PostgreSQL",
+      "Row Level Security (RLS)",
+      "MySQL",
+      "Firebase Cloud Messaging (FCM)",
+      "Firebase Analytics",
+      "Geolocalización y Rutas",
+    ],
   },
   {
-    title: "Arquitectura & Calidad",
-    items: ["PWA", "SSR & SEO técnico", "TDD", "Diseño de producto end-to-end", "CI/CD con GitHub Actions"],
+    title: "Arquitectura, Calidad y DevOps",
+    items: ["PWA", "SSR", "SEO Técnico", "TDD", "Git", "GitHub Actions", "CI/CD"],
   },
 ] as const;
 
@@ -67,5 +93,36 @@ export const workPrinciples = [
     title: "Confiabilidad desde el diseño",
     description:
       "Tipado estricto con TypeScript, pruebas automatizadas (TDD) en lógica crítica de salud y políticas de seguridad Row Level Security desde el inicio.",
+  },
+] as const;
+
+export const education = [
+  {
+    degree: "Ingeniería en Informática",
+    institution: 'Universidad Politécnica Territorial del Estado Mérida "Kléber Ramírez" (UPTM)',
+    period: "En curso",
+    details:
+      "Cursando actualmente la prosecución para obtener el título de Ingeniero en Informática en Mérida, Venezuela.",
+  },
+  {
+    degree: "T.S.U. en Informática",
+    institution: 'Universidad Politécnica Territorial del Estado Mérida "Kléber Ramírez" (UPTM)',
+    period: "Egresado",
+    details:
+      "Técnico Superior Universitario en Informática, con base en desarrollo de software, bases de datos relacionales y aplicaciones web y móviles.",
+  },
+] as const;
+
+export const languages = [
+  {
+    name: "Español",
+    level: "Nativo",
+    details: "Comunicación profesional, documentación técnica y relación directa con clientes y equipos.",
+  },
+  {
+    name: "Inglés",
+    level: "A1 · Básico",
+    details:
+      "Comprensión básica de documentación técnica, mensajes de error y terminología de desarrollo, en mejora continua.",
   },
 ] as const;

@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { siteConfig, skillGroups, education, languages } from "../data/site";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const githubHandle = siteConfig.github.replace(/^https?:\/\//, "");
+const linkedinHandle = siteConfig.linkedin.replace(/^https?:\/\/(www\.)?/, "");
+---
+
+<BaseLayout
+  title={`CV| ${siteConfig.name}`}
+  description={`Currículum técnico en formato compatible con filtros ATS de ${siteConfig.name}, ${siteConfig.role}.`}
+>
+  <div class="cv-toolbar">
+    <a href="/" class="back-link">← Volver al inicio</a>
+    <button type="button" class="btn btn-primary" id="print-cv-btn">
+      Descargar / Imprimir PDF (ATS)
+    </button>
+  </div>
+
+  <article class="cv-sheet">
+    <header id="page-hero" class="cv-header">
+      <h1>{siteConfig.name}</h1>
+      <p class="cv-role">{siteConfig.role}</p>
+      <p class="cv-contact-line">
+        {siteConfig.location} · <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> ·{" "}
+        <a href={siteConfig.github} target="_blank" rel="noopener noreferrer">{githubHandle}</a> ·{" "}
+        <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer">{linkedinHandle}</a>
+      </p>
+    </header>
+
+    <section class="cv-section" aria-labelledby="cv-profile-heading">
+      <h2 id="cv-profile-heading">Perfil Profesional</h2>
+      <p>{siteConfig.tagline}</p>
+    </section>
+
+    <section class="cv-section" aria-labelledby="cv-exp-heading">
+      <h2 id="cv-exp-heading">Experiencia y Proyectos</h2>
+      {
+        projects.map((project) => (
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>
+                {project.data.role} — {project.data.title}
+              </h3>
+              <span class="cv-entry-period">
+                {project.data.year} · {project.data.sector}
+              </span>
+            </div>
+            <p>{project.data.description}</p>
+            {project.data.highlights.length > 0 && (
+              <ul class="cv-bullets">
+                {project.data.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+            <p class="cv-tech-line">
+              <strong>Tecnologías:</strong> {project.data.stack.join(", ")}
+              {project.data.liveUrl && (
+                <>
+                  {" "}
+                  · <strong>Sitio:</strong>{" "}
+                  <a href={project.data.liveUrl} target="_blank" rel="noopener noreferrer">
+                    {project.data.liveUrl}
+                  </a>
+                </>
+              )}
+            </p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="cv-section" aria-labelledby="cv-skills-heading">
+      <h2 id="cv-skills-heading">Habilidades Técnicas</h2>
+      <ul class="cv-bullets">
+        {
+          skillGroups.map((group) => (
+            <li>
+              <strong>{group.title}:</strong> {group.items.join(", ")}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="cv-section" aria-labelledby="cv-edu-heading">
+      <h2 id="cv-edu-heading">Formación Académica</h2>
+      {
+        education.map((item) => (
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>{item.degree}</h3>
+              <span class="cv-entry-period">{item.period}</span>
+            </div>
+            <p class="cv-edu-inst">{item.institution}</p>
+            <p>{item.details}</p>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="cv-section" aria-labelledby="cv-lang-heading">
+      <h2 id="cv-lang-heading">Idiomas</h2>
+      <ul class="cv-bullets">
+        {
+          languages.map((lang) => (
+            <li>
+              <strong>{lang.name} ({lang.level}):</strong> {lang.details}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  const printBtn = document.getElementById("print-cv-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+  }
+</script>

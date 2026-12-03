@@ -9,9 +9,11 @@ interface Props {
 
 const { project, headingLevel = "h3", featured = false } = Astro.props;
 const Heading = headingLevel;
-const { title, description, sector, year, stack, highlights, confidential, liveUrl } = project.data;
+const { title, description, sector, role, year, stack, highlights, confidential, liveUrl } =
+  project.data;
 
 const liveHost = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, "") : null;
+const isCurrent = year.toLowerCase().includes("actualidad");
 const primaryMetric = highlights[0];
 const secondaryMetrics = highlights.slice(1);
 ---
@@ -21,30 +23,40 @@ const secondaryMetrics = highlights.slice(1);
     <div class="project-card-meta">
       <span class="tag" style={`view-transition-name: project-sector-${project.id}`}>{sector}</span>
       <span class="meta-year">{year}</span>
-      {
-        liveUrl && (
-          <span class="badge-live">
-            <span class="live-dot" aria-hidden="true" />
-            En vivo
-          </span>
-        )
-      }
-      {
-        confidential && (
-          <span class="badge-nda">
-            <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path
-                d="M6 9V6a4 4 0 1 1 8 0v3m-9 0h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            NDA
-          </span>
-        )
-      }
+      <div class="meta-badges">
+        {
+          isCurrent && (
+            <span class="badge-live">
+              <span class="live-dot" aria-hidden="true" />
+              Actual
+            </span>
+          )
+        }
+        {
+          liveUrl && (
+            <span class="badge-live">
+              <span class="live-dot" aria-hidden="true" />
+              En vivo
+            </span>
+          )
+        }
+        {
+          confidential && (
+            <span class="badge-nda">
+              <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M6 9V6a4 4 0 1 1 8 0v3m-9 0h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              NDA
+            </span>
+          )
+        }
+      </div>
     </div>
 
     <Heading class="project-card-title" style={`view-transition-name: project-title-${project.id}`}>
@@ -53,6 +65,7 @@ const secondaryMetrics = highlights.slice(1);
       </a>
     </Heading>
 
+    <p class="project-card-role">{role}</p>
     <p class="project-card-desc">{description}</p>
 
     {primaryMetric && <p class="card-key-metric">{primaryMetric}</p>}

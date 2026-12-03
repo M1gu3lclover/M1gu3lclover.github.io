@@ -6,12 +6,15 @@ import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
 const links = [
-  { href: "/", label: "Inicio" },
-  { href: "/projects", label: "Proyectos" },
-  { href: "/about", label: "Sobre mí" },
+  { href: "/", label: "Inicio", isHash: false },
+  { href: "/projects", label: "Proyectos", isHash: false },
+  { href: "/about", label: "Sobre mí", isHash: false },
+  { href: "/cv", label: "CV", isHash: false },
+  { href: "/#contacto", label: "Contacto", isHash: true },
 ];
 
-const isCurrent = (href: string) => {
+const isCurrent = (href: string, isHash: boolean) => {
+  if (isHash) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 };
@@ -38,7 +41,7 @@ const isCurrent = (href: string) => {
             <li>
               <a
                 href={link.href}
-                aria-current={isCurrent(link.href) ? "page" : undefined}
+                aria-current={isCurrent(link.href, link.isHash) ? "page" : undefined}
               >
                 {link.label}
               </a>

@@ -9,9 +9,9 @@ const diagrams = {
   "health-architecture": {
     title: "Arquitectura híbrida PWA y móvil de acompañamiento médico",
     caption:
-      "Arquitectura híbrida: el cliente React Native / Expo PWA separa el dominio médico y seguridad en Supabase (Postgres + RLS + Storage) y delega mensajería push y telemetría en Firebase.",
+      "Arquitectura híbrida en desarrollo activo: el cliente React Native / Expo PWA integra geolocalización y manejo de rutas junto a Supabase (Postgres + RLS + Storage) y Firebase (FCM + Analytics).",
     nodes: [
-      { title: "App / PWA Cuidador", lines: ["React Native + Expo", "TypeScript + TDD"] },
+      { title: "App / PWA Cuidador", lines: ["React Native · Expo · TDD", "Geolocalización y rutas"] },
       { title: "Supabase", lines: ["Postgres + RLS por rol", "Auth & Storage médico"] },
       { title: "Firebase", lines: ["FCM Alertas en tiempo real", "Analytics de uso"] },
     ],
@@ -19,11 +19,11 @@ const diagrams = {
   "cacao-trade": {
     title: "Flujo operativo de la Rueda de Negocios de Cacao ULA / FAO",
     caption:
-      "Flujo centralizado en Laravel + MySQL para coordinar 150 participantes entre agenda presencial 1:1 y reuniones virtuales internacionales.",
+      "Arquitectura monolítica en Laravel + Blade + Bootstrap sobre MySQL para coordinar 150 participantes de Venezuela y 6 países en 57 reuniones presenciales y virtuales.",
     nodes: [
-      { title: "150 Actores", lines: ["Productores y compradores", "Acceso presencial y remoto"] },
-      { title: "Laravel + MySQL", lines: ["Inscripción y perfiles", "Agenda 1:1 en tiempo real"] },
-      { title: "Panel Organizador", lines: ["42 citas bilaterales", "15 reuniones virtuales"] },
+      { title: "150 Participantes", lines: ["Venezuela + 6 países", "Presencial y virtual"] },
+      { title: "Laravel · Blade · MySQL", lines: ["Perfiles y roles (ORM)", "Agenda 1:1 sin choques"] },
+      { title: "57 Reuniones (ULA / FAO)", lines: ["42 presenciales · 15 virtuales", "32 negocios · 10 convenios"] },
     ],
   },
   "cacao-brand": {

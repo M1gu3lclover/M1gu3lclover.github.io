@@ -1,0 +1,73 @@
+---
+interface Props {
+  email: string;
+  label?: string;
+}
+
+const { email, label = "Copiar correo" } = Astro.props;
+---
+
+<button
+  type="button"
+  class="btn btn-secondary copy-email-btn"
+  data-email={email}
+  data-default-label={label}
+>
+  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <rect
+      x="7"
+      y="7"
+      width="10"
+      height="10"
+      rx="2"
+      stroke="currentColor"
+      stroke-width="1.75"
+    />
+    <path
+      d="M5 13H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+    />
+  </svg>
+  <span class="copy-label">{label}</span>
+  <span class="visually-hidden copy-status" aria-live="polite"></span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-email-btn").forEach((button) => {
+    if (button.dataset.bound === "true") return;
+    button.dataset.bound = "true";
+
+    const labelEl = button.querySelector<HTMLElement>(".copy-label");
+    const statusEl = button.querySelector<HTMLElement>(".copy-status");
+    const defaultLabel = button.dataset.defaultLabel ?? "Copiar correo";
+    const email = button.dataset.email ?? "";
+    let timerId: number | undefined;
+
+    button.addEventListener("click", async () => {
+      if (!email) return;
+
+      if (!navigator.clipboard?.writeText) {
+        window.location.href = `mailto:${email}`;
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(email);
+        button.classList.add("is-copied");
+        if (labelEl) labelEl.textContent = "Correo copiado";
+        if (statusEl) statusEl.textContent = `Correo ${email} copiado al portapapeles`;
+
+        if (timerId) window.clearTimeout(timerId);
+        timerId = window.setTimeout(() => {
+          button.classList.remove("is-copied");
+          if (labelEl) labelEl.textContent = defaultLabel;
+          if (statusEl) statusEl.textContent = "";
+        }, 2200);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  });
+</script>

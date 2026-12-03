@@ -1,0 +1,88 @@
+---
+interface Props {
+  id: "typescript" | "javascript" | "php" | "sql";
+}
+
+const { id } = Astro.props;
+---
+
+{
+  id === "typescript" && (
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" class="language-icon">
+      <rect width="32" height="32" rx="6" fill="#3178C6" />
+      <text
+        x="28"
+        y="27"
+        text-anchor="end"
+        fill="#FFFFFF"
+        font-family="IBM Plex Sans, system-ui, sans-serif"
+        font-size="14.5"
+        font-weight="700"
+        letter-spacing="-0.4"
+      >
+        TS
+      </text>
+    </svg>
+  )
+}
+
+{
+  id === "javascript" && (
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" class="language-icon">
+      <rect width="32" height="32" rx="6" fill="#F7DF1E" />
+      <text
+        x="28"
+        y="27"
+        text-anchor="end"
+        fill="#0F172A"
+        font-family="IBM Plex Sans, system-ui, sans-serif"
+        font-size="14.5"
+        font-weight="700"
+        letter-spacing="-0.4"
+      >
+        JS
+      </text>
+    </svg>
+  )
+}
+
+{
+  id === "php" && (
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" class="language-icon">
+      <ellipse cx="16" cy="16" rx="15" ry="10.5" fill="#777BB4" stroke="#AEB2D5" stroke-width="1.5" />
+      <text
+        x="16"
+        y="19.5"
+        text-anchor="middle"
+        fill="#FFFFFF"
+        font-family="IBM Plex Sans, system-ui, sans-serif"
+        font-size="10.5"
+        font-style="italic"
+        font-weight="700"
+      >
+        php
+      </text>
+    </svg>
+  )
+}
+
+{
+  id === "sql" && (
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" class="language-icon">
+      <rect width="32" height="32" rx="6" fill="#0C243C" stroke="#38BDF8" stroke-opacity="0.35" />
+      <ellipse cx="16" cy="9.5" rx="8" ry="3" fill="none" stroke="#38BDF8" stroke-width="1.75" />
+      <path
+        d="M8 9.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13"
+        fill="none"
+        stroke="#38BDF8"
+        stroke-width="1.75"
+      />
+      <path
+        d="M8 16c0 1.66 3.58 3 8 3s8-1.34 8-3"
+        fill="none"
+        stroke="#38BDF8"
+        stroke-width="1.75"
+      />
+    </svg>
+  )
+}

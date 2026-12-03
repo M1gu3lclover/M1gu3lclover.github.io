@@ -263,6 +263,10 @@
     margin-block-start: var(--space-xl);
   }
 
+  .section[id] {
+    scroll-margin-block-start: 5.5rem;
+  }
+
   .section-head {
     display: flex;
     flex-wrap: wrap;
@@ -486,35 +490,73 @@
 
   .language-item {
     display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 0.9rem 1rem;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
     border-radius: var(--radius-md);
     background-color: var(--surface);
     border: 1px solid var(--border);
+    transition: border-color 150ms ease;
+  }
+
+  .language-item:hover {
+    border-color: color-mix(in oklab, var(--lang-color, var(--accent)) 55%, var(--border));
+  }
+
+  .language-icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .language-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-inline-size: 0;
   }
 
   .language-name {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--text);
   }
 
-  .language-dot {
-    inline-size: 0.6rem;
-    block-size: 0.6rem;
-    border-radius: 50%;
-    background-color: var(--lang-color, var(--accent));
-    flex-shrink: 0;
+  .language-context {
+    font-size: 0.82rem;
+    color: var(--text-muted);
   }
 
-  .language-context {
-    font-size: 0.84rem;
+  .profile-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-sm);
+    margin-block-start: var(--space-sm);
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background-color: color-mix(in oklab, var(--surface) 75%, transparent);
+    border: 1px solid var(--border);
+  }
+
+  .profile-strip-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .profile-strip-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .profile-strip-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
   }
 
   /* Buttons */
@@ -552,6 +594,35 @@
   .btn-secondary:hover {
     background-color: var(--surface-elevated);
     border-color: var(--accent);
+  }
+
+  .copy-email-btn.is-copied {
+    background-color: var(--live-bg);
+    color: var(--live-text);
+    border-color: var(--live);
+  }
+
+  .hero-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-start: var(--space-sm);
+  }
+
+  .hero-social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 28px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .hero-social-links a:hover {
+    color: var(--accent);
   }
 
   /* Project Cards */
@@ -615,8 +686,15 @@
     font-family: var(--font-mono);
   }
 
-  .badge-live {
+  .meta-badges {
     margin-inline-start: auto;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .badge-live {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -637,7 +715,6 @@
   }
 
   .badge-nda {
-    margin-inline-start: auto;
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
@@ -651,6 +728,13 @@
   }
 
   .project-card-title {
+    margin-block-end: 0.25rem;
+  }
+
+  .project-card-role {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
     margin-block-end: 0.5rem;
   }
 
@@ -1025,6 +1109,36 @@
     border: 1px solid var(--border);
   }
 
+  .edu-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-block-end: 0.75rem;
+  }
+
+  .language-levels {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .language-level-item + .language-level-item {
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .language-level-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-block-end: 0.35rem;
+  }
+
   .contact-banner {
     background: linear-gradient(
       140deg var(--in-oklab),
@@ -1100,6 +1214,109 @@
     color: var(--text);
     text-decoration: underline;
   }
+
+  /* CV (ATS) Sheet */
+  .cv-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-block-end: var(--space-md);
+  }
+
+  .cv-toolbar .back-link {
+    margin-block-end: 0;
+  }
+
+  .cv-sheet {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    box-shadow: var(--shadow-card);
+    max-inline-size: 52rem;
+    margin-inline: auto;
+  }
+
+  .cv-header {
+    padding-block-end: var(--space-md);
+    border-block-end: 1px solid var(--border);
+    margin-block-end: var(--space-md);
+  }
+
+  .cv-role {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-block-start: 0.3rem;
+  }
+
+  .cv-contact-line {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-block-start: 0.5rem;
+  }
+
+  .cv-section + .cv-section {
+    margin-block-start: var(--space-lg);
+  }
+
+  .cv-section h2 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    padding-block-end: 0.35rem;
+    border-block-end: 1px solid var(--border);
+    margin-block-end: 0.85rem;
+  }
+
+  .cv-entry + .cv-entry {
+    margin-block-start: 1.15rem;
+    padding-block-start: 1.15rem;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .cv-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-block-end: 0.35rem;
+  }
+
+  .cv-entry-head h3 {
+    font-size: 1.02rem;
+  }
+
+  .cv-entry-period {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .cv-edu-inst {
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-block-end: 0.25rem;
+  }
+
+  .cv-bullets {
+    padding-inline-start: 1.25rem;
+    margin-block: 0.45rem;
+  }
+
+  .cv-bullets li + li {
+    margin-block-start: 0.25rem;
+  }
+
+  .cv-tech-line {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-block-start: 0.4rem;
+  }
 }
 
 @layer utilities {
@@ -1120,7 +1337,9 @@
     .footer-links a,
     .btn,
     .back-link,
-    .card-live-link {
+    .card-live-link,
+    .copy-email-btn,
+    .hero-social-links a {
       min-block-size: 44px;
     }
   }
@@ -1129,7 +1348,9 @@
     .btn,
     .project-card,
     .nav-list a,
-    .card-live-link {
+    .card-live-link,
+    .language-item,
+    .hero-social-links a {
       transition: none;
     }
 
@@ -1138,9 +1359,73 @@
       transform: none;
     }
   }
+
+  @media print {
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background: #ffffff;
+      color: #000000;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    main {
+      padding-block: 0;
+    }
+
+    .container {
+      inline-size: 100%;
+    }
+
+    .site-header,
+    .site-footer,
+    .cv-toolbar {
+      display: none !important;
+    }
+
+    .cv-sheet {
+      background: #ffffff;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      max-inline-size: 100%;
+    }
+
+    .cv-header,
+    .cv-section h2,
+    .cv-entry + .cv-entry {
+      border-color: #cccccc;
+    }
+
+    .cv-role,
+    .cv-section h2,
+    .cv-sheet a {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .cv-contact-line,
+    .cv-entry-period,
+    .cv-edu-inst,
+    .cv-tech-line,
+    p {
+      color: #1f2937;
+    }
+
+    .cv-entry {
+      break-inside: avoid;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   @view-transition {
     navigation: auto;
   }
