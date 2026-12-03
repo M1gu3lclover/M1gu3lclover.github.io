@@ -1,16 +1,23 @@
 ---
----
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const projects = await getCollection("projects");
+---
+<BaseLayout title="Tu Nombre — Desarrollador Web & Mobile">
+  <section class="hero">
+    <h1>Tu Nombre</h1>
+    <p>Desarrollador web y mobile. He construido plataformas para el sector agrícola y salud.</p>
+    <a href="/projects">Ver proyectos →</a>
+  </section>
+
+  <section class="projects-grid">
+    {projects.map((project) => (
+      <a href={`/projects/${project.id}`}>
+        <h2>{project.data.title}</h2>
+        <p>{project.data.description}</p>
+        <span class="tag">{project.data.sector}</span>
+      </a>
+    ))}
+  </section>
+</BaseLayout>   

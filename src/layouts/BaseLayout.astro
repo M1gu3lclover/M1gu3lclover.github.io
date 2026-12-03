@@ -1,0 +1,30 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = "Tu Nombre — Portfolio", description = "" } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/projects">Proyectos</a>
+      <a href="/about">Sobre mí</a>
+    </nav>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>© 2025 — <a href="https://github.com/tuusuario">GitHub</a> · <a href="https://linkedin.com/in/tuusuario">LinkedIn</a></p>
+    </footer>
+  </body>
+</html>   
