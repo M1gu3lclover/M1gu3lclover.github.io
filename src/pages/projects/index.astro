@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+import { siteConfig } from "../../data/site";
+import avatarThinking from "../../assets/images/avatar-thinking-tech.jpg";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout
+  title={`Proyectos | ${siteConfig.name}`}
+  description="Casos de estudio técnicos con contexto, decisiones de arquitectura, alternativas descartadas y métricas reales en producción."
+>
+  <section id="page-hero" class="hero" aria-labelledby="projects-page-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="projects-page-title">Casos de estudio ({projects.length})</h1>
+        <p class="hero-lead">
+          Cada proyecto documenta el problema de negocio, mi rol, las decisiones técnicas tomadas —incluyendo lo que descarté— y el impacto verificado en producción.
+        </p>
+      </div>
+      <div class="hero-avatar-frame">
+        <Image
+          src={avatarThinking}
+          alt={`Avatar ilustrado de ${siteConfig.name} analizando arquitectura de código`}
+          width={420}
+          height={315}
+          loading="eager"
+          fetchpriority="high"
+          class="hero-avatar"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Listado de proyectos">
+    <div class="projects-bento">
+      {
+        projects.map((project, index) => (
+          <ProjectCard project={project} headingLevel="h2" featured={index === 0} />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

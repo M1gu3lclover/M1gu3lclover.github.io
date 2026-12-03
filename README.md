@@ -1,43 +1,37 @@
-# Astro Starter Kit: Minimal
+# Portafolio Técnico — Astro
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Portafolio personal construido con **Astro** y Content Collections tipadas para presentar casos de estudio técnicos con contexto, decisiones de arquitectura, alternativas descartadas y métricas reales en producción.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Estructura del proyecto
 
 ```text
-/
-├── public/
+├── .github/workflows/deploy.yml   # Despliegue automático a GitHub Pages
+├── public/                        # Favicon y robots.txt
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/                # Nav, Footer, ProjectCard, ProjectDiagram
+│   ├── content/projects/          # Casos de estudio en Markdown
+│   ├── content.config.ts          # Esquema Zod de la colección projects
+│   ├── data/site.ts               # Datos personales, stack y contacto
+│   ├── layouts/BaseLayout.astro   # Layout base, SEO, Open Graph y JSON-LD
+│   ├── pages/                     # Inicio, /projects, /projects/[slug], /about, 404, sitemap
+│   └── styles/global.css          # Estilos con tokens adaptables dark/light
+└── astro.config.mjs
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Personalización antes de publicar
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. Edita [`src/data/site.ts`](src/data/site.ts) con tu nombre real, correo, enlace de LinkedIn y URL final.
+2. Verifica [`astro.config.mjs`](astro.config.mjs) y [`public/robots.txt`](public/robots.txt) si publicas bajo un dominio propio o una subruta de GitHub Pages (`base`).
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Cómo agregar un nuevo proyecto
 
-## 🧞 Commands
+Crea un archivo `.md` dentro de `src/content/projects/` siguiendo el esquema definido en `src/content.config.ts` (`title`, `description`, `sector`, `role`, `year`, `order`, `stack`, `highlights`, `confidential`, `liveUrl`, `repoLink`, `diagram`).
 
-All commands are run from the root of the project, from a terminal:
+## Comandos disponibles
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Comando | Acción |
+| :--- | :--- |
+| `npm install` | Instala dependencias |
+| `npm run dev` | Inicia el servidor de desarrollo en `localhost:4321` |
+| `npm run build` | Genera el sitio estático de producción en `dist/` |
+| `npm run preview` | Previsualiza el build generado |

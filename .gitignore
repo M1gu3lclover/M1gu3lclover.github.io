@@ -1,48 +1,25 @@
-:root {
-  --bg: #0f0f0f;
-  --text: #e0e0e0;
-  --accent: #4f8cff;
-  --card: #1a1a1a;
-}
-* { box-sizing: border-box; margin: 0; }
-body {
-  font-family: system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-}
-nav { display: flex; gap: 1.5rem; margin-bottom: 3rem; }
-nav a { color: var(--accent); text-decoration: none; }
-.projects-grid {
-  display: grid;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-.projects-grid a {
-  display: block;
-  padding: 1.5rem;
-  background: var(--card);
-  border-radius: 8px;
-  text-decoration: none;
-  color: var(--text);
-}
-.projects-grid h2 { margin-bottom: 0.5rem; }
-.tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: 0.2rem 0.5rem;
-  background: var(--accent);
-  color: #fff;
-  border-radius: 4px;
-  margin-right: 0.3rem;
-}
-.nda-notice {
-  background: #2a2a1a;
-  border-left: 3px solid #c9a800;
-  padding: 0.8rem 1rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
-}   
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# OS & editor files
+.DS_Store
+.idea/
+
+# local agent skills
+.agents/

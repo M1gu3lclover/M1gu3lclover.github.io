@@ -1,23 +1,140 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
+import { siteConfig, coreLanguages, workPrinciples } from "../data/site";
+import avatarWave from "../assets/images/avatar-wave-tech.jpg";
+import avatarIdea from "../assets/images/avatar-idea.jpeg";
 
-const projects = await getCollection("projects");
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  jobTitle: siteConfig.role,
+  description: siteConfig.description,
+  url: siteConfig.siteUrl,
+  sameAs: [siteConfig.github, siteConfig.linkedin],
+};
 ---
-<BaseLayout title="Tu Nombre — Desarrollador Web & Mobile">
-  <section class="hero">
-    <h1>Tu Nombre</h1>
-    <p>Desarrollador web y mobile. He construido plataformas para el sector agrícola y salud.</p>
-    <a href="/projects">Ver proyectos →</a>
+
+<BaseLayout
+  title={`${siteConfig.name} — ${siteConfig.role}`}
+  description={siteConfig.description}
+  jsonLd={personJsonLd}
+>
+  <section id="page-hero" class="hero hero-home" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="availability-pill">
+          <span class="availability-dot" aria-hidden="true"></span>
+          {siteConfig.availability}
+        </p>
+        <h1 id="hero-title">{siteConfig.name}</h1>
+        <p class="hero-role">{siteConfig.role}</p>
+        <p class="hero-lead">{siteConfig.tagline}</p>
+        <div class="hero-actions">
+          <a href="/projects" class="btn btn-primary">
+            <span>Ver casos de estudio</span>
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4 10h12M11 5l5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <a href="/about#contacto" class="btn btn-secondary">Contactar</a>
+        </div>
+      </div>
+      <div class="hero-avatar-frame">
+        <Image
+          src={avatarWave}
+          alt={`Avatar ilustrado de ${siteConfig.name} saludando`}
+          width={420}
+          height={315}
+          loading="eager"
+          fetchpriority="high"
+          class="hero-avatar"
+        />
+      </div>
+    </div>
+
+    <ul role="list" class="languages-strip" aria-label="Lenguajes principales">
+      {
+        coreLanguages.map((lang) => (
+          <li class="language-item">
+            <span class="language-name">
+              <span
+                class="language-dot"
+                style={`--lang-color: ${lang.color}`}
+                aria-hidden="true"
+              />
+              {lang.name}
+            </span>
+            <span class="language-context">{lang.context}</span>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <section class="projects-grid">
-    {projects.map((project) => (
-      <a href={`/projects/${project.id}`}>
-        <h2>{project.data.title}</h2>
-        <p>{project.data.description}</p>
-        <span class="tag">{project.data.sector}</span>
-      </a>
-    ))}
+  <section class="section" aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">Proyectos destacados</h2>
+      <a href="/projects" class="section-link">Todos los proyectos →</a>
+    </div>
+    <div class="projects-bento">
+      {
+        projects.map((project, index) => (
+          <ProjectCard project={project} headingLevel="h3" featured={index === 0} />
+        ))
+      }
+    </div>
   </section>
-</BaseLayout>   
+
+  <section class="section" aria-labelledby="approach-heading">
+    <div class="section-head">
+      <h2 id="approach-heading">Cómo trabajo</h2>
+      <a href="/about" class="section-link">Más sobre mi perfil →</a>
+    </div>
+    <div class="pillars-grid">
+      {
+        workPrinciples.map((principle) => (
+          <article class="surface-card">
+            <h3>{principle.title}</h3>
+            <p>{principle.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cta-heading">
+    <div class="contact-banner">
+      <div class="contact-banner-main">
+        <Image
+          src={avatarIdea}
+          alt=""
+          width={192}
+          height={192}
+          loading="lazy"
+          class="cta-avatar"
+        />
+        <div>
+          <h2 id="cta-heading">¿Tienes un producto o plataforma en mente?</h2>
+          <p>
+            Trabajo desde la arquitectura de datos y UI hasta el despliegue y seguimiento de métricas reales.
+          </p>
+        </div>
+      </div>
+      <a href="/about#contacto" class="btn btn-primary">Hablemos</a>
+    </div>
+  </section>
+</BaseLayout>

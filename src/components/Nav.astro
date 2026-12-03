@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import { siteConfig } from "../data/site";
+import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const links = [
+  { href: "/", label: "Inicio" },
+  { href: "/projects", label: "Proyectos" },
+  { href: "/about", label: "Sobre mí" },
+];
+
+const isCurrent = (href: string) => {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+};
+---
+
+<header class="site-header">
+  <a href="#main-content" class="skip-link visually-hidden">Ir al contenido principal</a>
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <Image
+        src={avatarPortrait}
+        alt=""
+        width={64}
+        height={64}
+        loading="eager"
+        class="brand-avatar"
+      />
+      <span>{siteConfig.name}</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul role="list" class="nav-list">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

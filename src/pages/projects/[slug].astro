@@ -1,0 +1,188 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectDiagram from "../../components/ProjectDiagram.astro";
+import { getCollection, render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { siteConfig } from "../../data/site";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prevProject: index > 0 ? projects[index - 1] : null,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  prevProject: CollectionEntry<"projects"> | null;
+  nextProject: CollectionEntry<"projects"> | null;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+const { Content } = await render(project);
+const {
+  title,
+  description,
+  sector,
+  role,
+  year,
+  stack,
+  highlights,
+  confidential,
+  liveUrl,
+  repoLink,
+  diagram,
+} = project.data;
+
+const liveHost = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, "") : null;
+
+const caseJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: title,
+  description,
+  author: {
+    "@type": "Person",
+    name: siteConfig.name,
+  },
+  dateCreated: year,
+  keywords: stack.join(", "),
+};
+---
+
+<BaseLayout
+  title={`${title} | ${siteConfig.name}`}
+  description={description}
+  jsonLd={caseJsonLd}
+>
+  <a href="/projects" class="back-link">← Volver a proyectos</a>
+
+  <article>
+    <header id="page-hero" class="case-header">
+      <div class="project-card-meta">
+        <span class="tag" style={`view-transition-name: project-sector-${project.id}`}>{sector}</span>
+        <span class="meta-year">{year}</span>
+      </div>
+
+      <h1 style={`view-transition-name: project-title-${project.id}`}>{title}</h1>
+      <p class="case-lead">{description}</p>
+
+      <dl class="case-specs">
+        <div class="case-spec">
+          <dt>Rol</dt>
+          <dd>{role}</dd>
+        </div>
+        <div class="case-spec">
+          <dt>Sector</dt>
+          <dd>{sector}</dd>
+        </div>
+        <div class="case-spec">
+          <dt>Año</dt>
+          <dd>{year}</dd>
+        </div>
+        <div class="case-spec">
+          <dt>Stack principal</dt>
+          <dd>{stack.join(" · ")}</dd>
+        </div>
+      </dl>
+
+      {
+        (liveUrl || repoLink) && (
+          <div class="case-links">
+            {liveUrl && liveHost && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>Visitar {liveHost}</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M11 3h6v6M17 3l-8 8M15 11v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            )}
+            {repoLink && (
+              <a
+                href={repoLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <span>Ver repositorio</span>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M11 3h6v6M17 3l-8 8M15 11v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    {
+      confidential && (
+        <aside class="nda-notice" aria-label="Aviso de confidencialidad">
+          <strong>Proyecto bajo acuerdo de confidencialidad (NDA):</strong> este caso detalla mi rol, arquitectura y métricas agregadas sin exponer datos sensibles ni la identidad del cliente.
+        </aside>
+      )
+    }
+
+    {
+      highlights.length > 0 && (
+        <ul role="list" class="highlights-strip" aria-label="Métricas de impacto">
+          {highlights.map((item) => (
+            <li class="highlight-box">{item}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {diagram && <ProjectDiagram diagram={diagram} />}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {
+    (prevProject || nextProject) && (
+      <nav class="case-nav" aria-label="Navegación entre proyectos">
+        {prevProject ? (
+          <a href={`/projects/${prevProject.id}`}>
+            <span class="case-nav-label">← Proyecto anterior</span>
+            <span class="case-nav-title">{prevProject.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )}
+        {nextProject && (
+          <a href={`/projects/${nextProject.id}`}>
+            <span class="case-nav-label">Siguiente proyecto →</span>
+            <span class="case-nav-title">{nextProject.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,104 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig, skillGroups, workPrinciples } from "../data/site";
+import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
+---
+
+<BaseLayout
+  title={`Sobre mí | ${siteConfig.name}`}
+  description={`Perfil profesional y stack técnico de ${siteConfig.name}, ${siteConfig.role}.`}
+>
+  <section id="page-hero" class="hero" aria-labelledby="about-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="about-title">Sobre mí</h1>
+        <p class="hero-lead">
+          Soy {siteConfig.role} con experiencia llevando productos digitales completos a producción: desde aplicaciones móviles y PWAs en salud digital hasta plataformas de comercio agroindustrial y sitios corporativos optimizados para SEO.
+        </p>
+      </div>
+      <div class="hero-avatar-frame">
+        <Image
+          src={avatarPortrait}
+          alt={`Avatar ilustrado de ${siteConfig.name}`}
+          width={420}
+          height={315}
+          loading="eager"
+          fetchpriority="high"
+          class="hero-avatar"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stack-heading">
+    <div class="section-head">
+      <h2 id="stack-heading">Stack y especialidades</h2>
+    </div>
+    <div class="pillars-grid">
+      {
+        skillGroups.map((group) => (
+          <article class="surface-card">
+            <h3>{group.title}</h3>
+            <ul role="list" class="skill-badges">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="principles-heading">
+    <div class="section-head">
+      <h2 id="principles-heading">Criterio de ingeniería</h2>
+    </div>
+    <div class="pillars-grid">
+      {
+        workPrinciples.map((principle) => (
+          <article class="surface-card">
+            <h3>{principle.title}</h3>
+            <p>{principle.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="contacto" class="section" aria-labelledby="contact-heading">
+    <div class="section-head">
+      <h2 id="contact-heading">Contacto</h2>
+    </div>
+    <div class="contact-banner">
+      <div>
+        <h3>{siteConfig.availability}</h3>
+        <p>
+          {siteConfig.location}. Puedes escribirme directamente por correo o revisar mi actividad en GitHub y LinkedIn.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a href={`mailto:${siteConfig.email}`} class="btn btn-primary">
+          Enviar correo
+        </a>
+        <a
+          href={siteConfig.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          GitHub ↗
+        </a>
+        <a
+          href={siteConfig.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

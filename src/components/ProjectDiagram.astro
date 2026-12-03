@@ -1,0 +1,106 @@
+---
+interface Props {
+  diagram: "health-architecture" | "cacao-trade" | "cacao-brand";
+}
+
+const { diagram } = Astro.props;
+
+const diagrams = {
+  "health-architecture": {
+    title: "Arquitectura híbrida PWA y móvil de acompañamiento médico",
+    caption:
+      "Arquitectura híbrida: el cliente React Native / Expo PWA separa el dominio médico y seguridad en Supabase (Postgres + RLS + Storage) y delega mensajería push y telemetría en Firebase.",
+    nodes: [
+      { title: "App / PWA Cuidador", lines: ["React Native + Expo", "TypeScript + TDD"] },
+      { title: "Supabase", lines: ["Postgres + RLS por rol", "Auth & Storage médico"] },
+      { title: "Firebase", lines: ["FCM Alertas en tiempo real", "Analytics de uso"] },
+    ],
+  },
+  "cacao-trade": {
+    title: "Flujo operativo de la Rueda de Negocios de Cacao ULA / FAO",
+    caption:
+      "Flujo centralizado en Laravel + MySQL para coordinar 150 participantes entre agenda presencial 1:1 y reuniones virtuales internacionales.",
+    nodes: [
+      { title: "150 Actores", lines: ["Productores y compradores", "Acceso presencial y remoto"] },
+      { title: "Laravel + MySQL", lines: ["Inscripción y perfiles", "Agenda 1:1 en tiempo real"] },
+      { title: "Panel Organizador", lines: ["42 citas bilaterales", "15 reuniones virtuales"] },
+    ],
+  },
+  "cacao-brand": {
+    title: "Arquitectura SSR y captación B2B de Cacao Tatuy",
+    caption:
+      "Renderizado en servidor con Nuxt.js para posicionamiento SEO internacional y captura directa de cotizaciones B2B en Supabase Postgres.",
+    nodes: [
+      { title: "Compradores B2B", lines: ["Búsqueda orgánica Google", "Posición media 4.9"] },
+      { title: "Nuxt.js SSR", lines: ["@nuxtjs/seo + Tailwind", "Catálogo y trazabilidad"] },
+      { title: "Supabase", lines: ["Postgres para leads", "Storage de catálogo"] },
+    ],
+  },
+} as const;
+
+const current = diagrams[diagram];
+---
+
+<figure class="project-diagram">
+  <svg
+    role="img"
+    viewBox="0 0 760 190"
+    class="diagram-svg"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>{current.title}</title>
+
+    <defs>
+      <marker
+        id={`arrow-${diagram}`}
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M 0 1 L 10 5 L 0 9 z" class="diagram-arrow-head" />
+      </marker>
+    </defs>
+
+    {/* Node 1 */}
+    <rect x="16" y="30" width="212" height="126" rx="12" class="diagram-box diagram-box-primary" />
+    <text x="122" y="68" text-anchor="middle" class="diagram-node-title">{current.nodes[0].title}</text>
+    <text x="122" y="98" text-anchor="middle" class="diagram-node-line">{current.nodes[0].lines[0]}</text>
+    <text x="122" y="122" text-anchor="middle" class="diagram-node-line">{current.nodes[0].lines[1]}</text>
+
+    {/* Arrow 1 -> 2 */}
+    <line
+      x1="232"
+      y1="93"
+      x2="268"
+      y2="93"
+      class="diagram-connector"
+      marker-end={`url(#arrow-${diagram})`}
+    />
+
+    {/* Node 2 */}
+    <rect x="274" y="30" width="212" height="126" rx="12" class="diagram-box" />
+    <text x="380" y="68" text-anchor="middle" class="diagram-node-title">{current.nodes[1].title}</text>
+    <text x="380" y="98" text-anchor="middle" class="diagram-node-line">{current.nodes[1].lines[0]}</text>
+    <text x="380" y="122" text-anchor="middle" class="diagram-node-line">{current.nodes[1].lines[1]}</text>
+
+    {/* Arrow 2 -> 3 */}
+    <line
+      x1="490"
+      y1="93"
+      x2="526"
+      y2="93"
+      class="diagram-connector"
+      marker-end={`url(#arrow-${diagram})`}
+    />
+
+    {/* Node 3 */}
+    <rect x="532" y="30" width="212" height="126" rx="12" class="diagram-box" />
+    <text x="638" y="68" text-anchor="middle" class="diagram-node-title">{current.nodes[2].title}</text>
+    <text x="638" y="98" text-anchor="middle" class="diagram-node-line">{current.nodes[2].lines[0]}</text>
+    <text x="638" y="122" text-anchor="middle" class="diagram-node-line">{current.nodes[2].lines[1]}</text>
+  </svg>
+  <figcaption>{current.caption}</figcaption>
+</figure>
