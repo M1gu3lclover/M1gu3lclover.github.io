@@ -73,8 +73,21 @@ export const skillGroups = [
     ],
   },
   {
-    title: "Arquitectura, Calidad y DevOps",
-    items: ["PWA", "SSR", "SEO Técnico", "TDD", "Git", "GitHub Actions", "CI/CD"],
+    title: "Arquitectura, Calidad y Gestión",
+    items: [
+      "PWA",
+      "SSR",
+      "SEO Técnico",
+      "TDD",
+      "Analítica Web",
+      "Análisis de Datos",
+      "Análisis de Procesos",
+      "Gestión de Proyectos",
+      "Liderazgo de Equipos",
+      "Git",
+      "GitHub Actions",
+      "CI/CD",
+    ],
   },
 ] as const;
 
@@ -100,16 +113,41 @@ export const education = [
   {
     degree: "Ingeniería en Informática",
     institution: 'Universidad Politécnica Territorial del Estado Mérida "Kléber Ramírez" (UPTM)',
-    period: "En curso",
+    period: "2026 – Actual",
     details:
       "Cursando actualmente la prosecución para obtener el título de Ingeniero en Informática en Mérida, Venezuela.",
   },
   {
     degree: "T.S.U. en Informática",
     institution: 'Universidad Politécnica Territorial del Estado Mérida "Kléber Ramírez" (UPTM)',
-    period: "Egresado",
+    period: "2021 – 2025",
     details:
-      "Técnico Superior Universitario en Informática, con base en desarrollo de software, bases de datos relacionales y aplicaciones web y móviles.",
+      "Técnico Superior Universitario en Informática, con base en ingeniería de software, bases de datos relacionales y visión gerencial de proyectos tecnológicos.",
+  },
+] as const;
+
+export const courses = ["Analítica Web", "Análisis de Datos"] as const;
+
+export const leadershipExperience = [
+  {
+    role: "Gerente General",
+    organization: "The Clover Group",
+    period: "2024 – 2025",
+    highlights: [
+      "Gestión de operaciones y estrategia comercial: liderazgo ejecutivo en administración de reservas, atención al público y coordinación de eventos masivos.",
+      "Optimización de flujos de trabajo mediante procesos estandarizados para control de inventarios, mantenimiento de infraestructura y protocolos de seguridad.",
+      "Toma de decisiones orientada a resultados analizando métricas de afluencia, rendimiento operativo y rentabilidad para mejorar rotación y costos.",
+      "Coordinación interdisciplinaria con proveedores, logística integral y liderazgo de equipos de trabajo.",
+    ],
+  },
+  {
+    role: "Gestión de Clientes y Operaciones",
+    organization: "The Clover Group",
+    period: "2021 – 2024",
+    highlights: [
+      "Atención directa a clientes, gestión de reservas y resolución de incidencias en campo.",
+      "Control logístico de inventarios, equipos e insumos operativos en coordinación con mantenimiento y logística.",
+    ],
   },
 ] as const;
 

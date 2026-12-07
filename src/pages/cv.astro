@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { siteConfig, skillGroups, education, languages } from "../data/site";
+import {
+  siteConfig,
+  skillGroups,
+  education,
+  courses,
+  languages,
+  leadershipExperience,
+} from "../data/site";
 
 const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order
@@ -35,7 +42,9 @@ const linkedinHandle = siteConfig.linkedin.replace(/^https?:\/\/(www\.)?/, "");
 
     <section class="cv-section" aria-labelledby="cv-profile-heading">
       <h2 id="cv-profile-heading">Perfil Profesional</h2>
-      <p>{siteConfig.tagline}</p>
+      <p>
+        {siteConfig.tagline} Combino formación técnica en informática con visión gerencial, análisis de procesos y liderazgo de equipos para alinear las soluciones de software con los objetivos del negocio.
+      </p>
     </section>
 
     <section class="cv-section" aria-labelledby="cv-exp-heading">
@@ -89,6 +98,27 @@ const linkedinHandle = siteConfig.linkedin.replace(/^https?:\/\/(www\.)?/, "");
       </ul>
     </section>
 
+    <section class="cv-section" aria-labelledby="cv-leadership-heading">
+      <h2 id="cv-leadership-heading">Experiencia en Liderazgo y Operaciones</h2>
+      {
+        leadershipExperience.map((exp) => (
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>
+                {exp.role} — {exp.organization}
+              </h3>
+              <span class="cv-entry-period">{exp.period}</span>
+            </div>
+            <ul class="cv-bullets">
+              {exp.highlights.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
     <section class="cv-section" aria-labelledby="cv-edu-heading">
       <h2 id="cv-edu-heading">Formación Académica</h2>
       {
@@ -103,6 +133,9 @@ const linkedinHandle = siteConfig.linkedin.replace(/^https?:\/\/(www\.)?/, "");
           </div>
         ))
       }
+      <p class="cv-tech-line">
+        <strong>Cursos complementarios:</strong> {courses.join(", ")}
+      </p>
     </section>
 
     <section class="cv-section" aria-labelledby="cv-lang-heading">

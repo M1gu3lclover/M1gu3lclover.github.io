@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import LanguageIcon from "../components/LanguageIcon.astro";
 import CopyEmailButton from "../components/CopyEmailButton.astro";
+import AvatarFlipCard from "../components/AvatarFlipCard.astro";
 import { getCollection } from "astro:content";
 import {
   siteConfig,
@@ -11,6 +12,7 @@ import {
   skillGroups,
 } from "../data/site";
 import avatarWave from "../assets/images/avatar-wave-tech.jpg";
+import miguelPhoto from "../assets/images/miguel-photo.jpg";
 import avatarIdea from "../assets/images/avatar-idea.jpeg";
 
 const projects = (await getCollection("projects")).sort(
@@ -89,17 +91,12 @@ const personJsonLd = {
           </li>
         </ul>
       </div>
-      <div class="hero-avatar-frame">
-        <Image
-          src={avatarWave}
-          alt={`Avatar ilustrado de ${siteConfig.name} saludando`}
-          width={420}
-          height={315}
-          loading="eager"
-          fetchpriority="high"
-          class="hero-avatar"
-        />
-      </div>
+      <AvatarFlipCard
+        frontSrc={avatarWave}
+        backSrc={miguelPhoto}
+        frontAlt={`Avatar ilustrado de ${siteConfig.name} saludando`}
+        backAlt={`Fotografía profesional de ${siteConfig.name}`}
+      />
     </div>
 
     <ul role="list" class="languages-strip" aria-label="Lenguajes principales">
@@ -119,7 +116,7 @@ const personJsonLd = {
     <div class="profile-strip" aria-label="Resumen de perfil">
       <div class="profile-strip-item">
         <span class="profile-strip-label">Formación</span>
-        <span class="profile-strip-value">T.S.U. en Informática (UPTM) · Cursando Ingeniería</span>
+        <span class="profile-strip-value">T.S.U. Informática (2021–2025) · Ing. UPTM (2026–Actual)</span>
       </div>
       <div class="profile-strip-item">
         <span class="profile-strip-label">Idiomas</span>

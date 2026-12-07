@@ -1,9 +1,18 @@
 ---
-import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CopyEmailButton from "../components/CopyEmailButton.astro";
-import { siteConfig, skillGroups, workPrinciples, education, languages } from "../data/site";
+import AvatarFlipCard from "../components/AvatarFlipCard.astro";
+import {
+  siteConfig,
+  skillGroups,
+  workPrinciples,
+  education,
+  courses,
+  languages,
+  leadershipExperience,
+} from "../data/site";
 import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
+import miguelPhoto from "../assets/images/miguel-photo.jpg";
 ---
 
 <BaseLayout
@@ -15,20 +24,15 @@ import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
       <div>
         <h1 id="about-title">Sobre mí</h1>
         <p class="hero-lead">
-          Soy {siteConfig.role} con experiencia llevando productos digitales completos a producción: desde aplicaciones móviles y PWAs en salud digital hasta plataformas de comercio agroindustrial y sitios corporativos optimizados para SEO.
+          Soy {siteConfig.role} con sólida base técnica, visión gerencial y análisis de procesos. Llevo productos digitales completos a producción —desde apps móviles y PWAs en salud digital hasta plataformas B2B y SEO— combinando desarrollo de software con liderazgo de equipos y mejora continua.
         </p>
       </div>
-      <div class="hero-avatar-frame">
-        <Image
-          src={avatarPortrait}
-          alt={`Avatar ilustrado de ${siteConfig.name}`}
-          width={420}
-          height={315}
-          loading="eager"
-          fetchpriority="high"
-          class="hero-avatar"
-        />
-      </div>
+      <AvatarFlipCard
+        frontSrc={avatarPortrait}
+        backSrc={miguelPhoto}
+        frontAlt={`Avatar ilustrado de ${siteConfig.name}`}
+        backAlt={`Fotografía profesional de ${siteConfig.name}`}
+      />
     </div>
   </section>
 
@@ -50,7 +54,7 @@ import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
         ))
       }
       <article class="surface-card">
-        <h3>Idiomas</h3>
+        <h3>Idiomas y cursos</h3>
         <ul role="list" class="language-levels">
           {
             languages.map((lang) => (
@@ -63,6 +67,14 @@ import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
               </li>
             ))
           }
+          <li class="language-level-item">
+            <div class="language-level-head">
+              <strong>Cursos complementarios</strong>
+            </div>
+            <ul role="list" class="skill-badges">
+              {courses.map((course) => <li>{course}</li>)}
+            </ul>
+          </li>
         </ul>
       </article>
     </div>
@@ -80,6 +92,30 @@ import avatarPortrait from "../assets/images/avatar-portrait-tech.jpg";
             <ul role="list" class="skill-badges">
               {group.items.map((item) => (
                 <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="leadership-heading">
+    <div class="section-head">
+      <h2 id="leadership-heading">Liderazgo y gestión operativa</h2>
+    </div>
+    <div class="pillars-grid">
+      {
+        leadershipExperience.map((exp) => (
+          <article class="surface-card">
+            <div class="edu-meta">
+              <span class="tag">{exp.organization}</span>
+              <span class="meta-year">{exp.period}</span>
+            </div>
+            <h3>{exp.role}</h3>
+            <ul class="cv-bullets">
+              {exp.highlights.map((point) => (
+                <li>{point}</li>
               ))}
             </ul>
           </article>
